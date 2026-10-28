@@ -111,7 +111,7 @@ Given potentially limited ADS-B reception coverage of the ADSBlol initiative in 
 
 
 # License
-Please use in line with the license defined in this repository. No guarantee, no liability, no warranty. All open-source.
+Please use in line with the license defined in this repository. No guarantee, no liability, no warranty, open-source datasets. More precisely, respective ODbL license concerns the datasets available under the releases section, *not* this readme text/images.
 
 
 # Contact
