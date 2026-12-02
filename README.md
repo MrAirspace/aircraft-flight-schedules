@@ -8,8 +8,8 @@ Published per quarter of a year, starting from 2024+ onwards. Covers all flights
 
 # Data Sources
 1) This project uses ADS-B data from the [ADSBlol](https://github.com/adsblol) initiative. Consider supporting their great project.
-2) This project uses validation data from [vradarserver/Andrew Whewell](https://github.com/vradarserver/standing-data/tree/main/routes/schema-01) to check extracted routes with additional route data (based on aircraft callsign). Again, consider supporting this initiative.
-3) This project uses detailed aircraft type data (for airline aircraft types), added by application of the [adsbdb.com](https://www.adsbdb.com/) public API. As with all of aforementioned sources, please consider supporting this great initiative.
+2) This project uses route vs. callsign data from [vradarserver/Andrew Whewell](https://github.com/vradarserver/standing-data/tree/main/routes/schema-01), to offer a crosscheck of (ADS-B position derived) routes with additional route data provided by aforementioned source. Again, consider supporting this initiative.
+3) Apart from the standard aircraft type data provided by ADSBlol, this project uses *detailed* aircraft type descriptions (for *airline* aircraft only), added by application of the [adsbdb.com](https://www.adsbdb.com/) public API. As with all of aforementioned sources, please consider supporting this great initiative.
 
 
 # Data Processing
