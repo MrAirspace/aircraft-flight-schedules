@@ -136,7 +136,6 @@ Contact me for enhanced datasets featuring:
 # This Repository
 After learning about the ADSB.lol Globe History initiative in the early days, I started working on deriving/extracting flights from its data in late 2023 / early 2024, publishing the schedules here since the end of lastmentioned year.
 
-
 The goal was to create the first open-source global flights dataset, and serve as an alternative to closed-source datasets such as OAG. What started as an experiment has since evolved into an ongoing project which continues to delight my inner-nerd, and I hope it can also be useful for more people :)
 
 
