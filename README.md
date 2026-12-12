@@ -101,7 +101,7 @@ Aircraft coverage of ADSBlol initiative. Time of day ~13:00 UTC to have reasonab
 
 _Update Q4 2026_
 
-Recorded position transmissions for a day in December 2026. Clearly apparent the increased coverage in South-America, Africa and Asia and the Middle East:
+Recorded position transmissions for a day in December 2026. Clearly apparent the increased coverage in Asia, South-America and the Middle-East:
 
 <img width="1190" height="662" alt="status2026-12" src="https://github.com/user-attachments/assets/20c4bb19-d4cb-47b6-9042-d8eb6e8089a4" />
 
@@ -134,7 +134,9 @@ Contact me for enhanced datasets featuring:
 
 
 # This Repository
-After learning about the ADSB.lol Globe History initiative in the early days, I started working on deriving/extracting flights from its data in late 2023 / early 2024, publishing here since the end of respective year. The goal was to create the first open-source global flights dataset, and serve as an alternative to closed-source datasets such as OAG. What started as an experiment has since evolved into an ongoing project that continues to delight my inner nerd and I hope it can also be useful for more people :)
+After learning about the ADSB.lol Globe History initiative in the early days, I started working on deriving/extracting flights from its data in late 2023 / early 2024, publishing the schedules here since the end of respective year. 
+
+The goal was to create the first open-source global flights dataset, and serve as an alternative to closed-source datasets such as OAG. What started as an experiment has since evolved into an ongoing project which continues to delight my inner-nerd, and I hope it can also be useful for more people :)
 
 
 # Details - What are the Date/Times in the Datasets?
