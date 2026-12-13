@@ -51,26 +51,26 @@ Below an explanation of which column features which data:
 
 - 'Callsign' = the callsign of the flight, basically speaking a flight number for ATC purposes
 
-- 'Track_Origin_Lat' = starting point of the track of a flight (further definition in sections below) - latitude in decimal format
+- 'Track_Origin_Lat' = starting point of the track of a flight - WGS84 latitude in decimal format. Whenever possible, this is filtered for a position on the airport's runway, but for areas with limited/no coverage, this can also be a point in flight (further details in sections below)
 
-- 'Track_Origin_Lon' = starting point of the track of a flight (further definition in sections below) - longitude in decimal format
+- 'Track_Origin_Lon' = starting point of the track of a flight - WGS84 longitude in decimal format. Whenever possible, this is filtered for a position on the airport's runway, but for areas with limited/no coverage, this can also be a point in flight (further details in sections below)
 
-- 'Track_Origin_FL_Ft' = starting flight level of the track of a flight - can be 'ground' or flight level (depending on the ADS-B antenna coverage - see possible cases in sections below)
+- 'Track_Origin_FL_Ft' = starting flight level of the track of a flight. Whenever possible, this is the last 'ground' entry on the runway, but for areas with limited/no coverage, this can also be an in-flight flight level (further details in sections below)
 
-- 'Track_Origin_DateTime_UTC' = starting date and time of the track of a flight - UTC format (further definition in sections below)
+- 'Track_Origin_DateTime_UTC' = starting date and time of the track of a flight - YYYY-MM-DD HH:MM:SS UTC format. Whenever possible, this is the runway time, but for areas with limited/no coverage, this can also be an in-flight date/time (further details in sections below)
 
 - 'Track_Origin_ApplicableAirports' = airport(s) in the vicinity of the starting point of the track of a flight - airport ICAO code (further details and possible cases in sections below)
 
 
 <img width="1742" height="375" alt="gen + arrival data2" src="https://github.com/user-attachments/assets/a6664624-d6c8-43ca-b259-63db60c6eb56" />
 
-- 'Track_Destination_Lat' = endpoint of the track of a flight (further definition in sections below) - latitude in decimal format
+- 'Track_Destination_Lat' = endpoint of the track of a flight - WGS84 latitude in decimal format. Whenever possible, this is filtered for a position on the airport's runway, but for areas with limited/no coverage, this can also be a point in flight (further details in sections below)
 
-- 'Track_Destination_Lon' = endpoint of the track of a flight (further definition in sections below) - longitude in decimal format
+- 'Track_Destination_Lon' = endpoint of the track of a flight - WGS84 longitude in decimal format. Whenever possible, this is filtered for a position on the airport's runway, but for areas with limited/no coverage, this can also be a point in flight (further details in sections below)
 
-- 'Track_Destination_FL_Ft' = end flight level of the track of a flight - can be 'ground' or flight level (depending on the ADS-B antenna coverage - see possible cases in sections below)
+- 'Track_Destination_FL_Ft' = end flight level of the track of a flight. Whenever possible, this is the first 'ground' entry on the runway, but for areas with limited/no coverage, this can also be an in-flight flight level (further details in sections below)
 
-- 'Track_Destination_DateTime_UTC' = end date and time of the track of a flight - UTC format (further definition in sections below)
+- 'Track_Destination_DateTime_UTC' = end date and time of the track of a flight - YYYY-MM-DD HH:MM:SS UTC format. Whenever possible, this is the runway time, but for areas with limited/no coverage, this can also be an in-flight date/time (further details in sections below)
 
 - 'Track_Destination_ApplicableAirports' = airport(s) in the vicinity of the endpoint of the track of a flight - airport ICAO code (further details and possible cases in sections below)
 
@@ -123,7 +123,7 @@ Contact me for enhanced datasets featuring:
 - Filtered airport-specific cleaned flight schedules
 - Aircraft seats
 - Probable RWY used
-- Corrected RWY times in case of incomplete tracks
+- Corrected RWY times in case of incomplete start/end tracks
 - RWY times in local timezone/daylight saving time
 - Plausible airport in case of incomplete tracks
 - Ancillary data such as airline type (FSC, LCC, etc), alliance, etc
@@ -136,7 +136,7 @@ Contact me for enhanced datasets featuring:
 # This Repository
 After learning about the adsb.lol globe history initiative at the end of 2023/beginning of 2024, I have been working on deriving/extracting flights from its data, publishing the schedules here since the end of lastmentioned year (see releases).
 
-Back then, the goal was to create the *first open-source global flight schedule dataset*, and serve as an alternative to closed-source such as OAG. What started as an experiment has since evolved into an ongoing project and I hope it can also be useful for more people.
+Back then, the goal was to create the *first open-source global flight schedule dataset*, and serve as an alternative to closed-source such as OAG schedules. What started as an experiment has since evolved into an ongoing project and I hope it can also be useful for more people.
 
 
 # Details - What are the Date/Times in the Datasets?
@@ -163,19 +163,22 @@ To nevertheless determine the plausible airport of origin/destination, validatio
 # Details - Why are There Multiple Airports Listed for a Flight? - Option 2
 Even in case a flight features a start or end 'ground' entry, occasionally still 2 airports can be listed as options. The reason for this is that the algorithms need to find an airport for a flight start/end, and in some cases the airport reference point vs. one of its RWYs can be quite far apart (see EHAM example). To always be able to assign an airport, the algorithm searches within a 9km range. However for some airports such as KSEA, this can then add KRNT as 2nd airport option for a flight:
 
-<img width="2458" height="1003" alt="capture area reason vs potential issues" src="https://github.com/user-attachments/assets/ae7b916c-11c1-4c24-83c9-eb9eca855ec1" />
+<img width="2458" height="1003" alt="Capture area reasons vs potential issues v2" src="https://github.com/user-attachments/assets/3c7fea67-f1ac-4c06-b7ee-f40e158826ee" />
+
 
 The alternative to always search the closest airport for a flight would introduce other cases where that on its turn would not be the ideal approach either, hence the chosen way is (for these occasional cases) to deliver 2 options even though the entry is 'ground' - in those seldom cases a small check can be performed on the provided coordinates to assign to the correct airport.
 
 
-# Details - Potential Duplicates
-Occasionally, in case of flight tracks with large timegaps (1), potential GPS spoofing (2) or detours due to (e.g.) thunderstorms (3), the flight linking algorithm could introduce a limited amount of duplicate filghts. An example is the Frankfurt (FRA) to Dubai (DXB) route, where the ADS-B position reports feature large timegaps (hours), as well as potentially some GPS spoofing over Turkey / the Black Sea. This could sometimes make it difficult to determine what parts of the route belong together, or potentially a landing occurred in between (in an area without coverage).
+# Details - Linking Transmissions into Flights vs. Considerable Timegaps
+Generally speaking, the developed algorithms linking ADS-B position transmissions into flights also handle coverage gaps, such as an example below:
+<img width="2000" height="849" alt="Link start + end in case of coverage gaps" src="https://github.com/user-attachments/assets/d9fc77d3-9e5a-42e3-ac0b-395d9c53cb20" />
 
-In the 2024 datasets, on the mentioned route, this could worst case result in approx. 10% duplicate flights being created (concentration of track transmissions in the Dubai area and concentration of track transmissions over Turkey/Europe, occasionally being considered as separate flights).
 
-![timegaps vs gps spoofing vs flight linking_v4](https://github.com/user-attachments/assets/25e8ae56-2823-4764-9e4f-07dd74c04fa5)
+Occasionally though, in case of flight tracks with very large timegaps (1), potential strong GPS spoofing (2) or considerable detours due to (e.g.) thunderstorms (3), the flight linking algorithm could introduce a limited amount of duplicate filghts (incorrect splitting). An example is again the Frankfurt (FRA) to Dubai (DXB) route, where the ADS-B position transmissions feature large timegaps (hours), as well as GPS spoofing over the Sea of Azov. This could sometimes make it difficult to determine what parts of the route belong together, or potentially a landing occurred in between (potentially even in an area without coverage):
 
-For the 2025-Q2 datasets and onwards, the algorithm has been tweaked to also check callsign matches of the transmission reports during the enroute phase, to reduce duplicates. On the aforementioned route DXB - FRA, this resulted in 95+% accurate flights.
+<img width="2000" height="849" alt="gps spoofing vs timegap uncertainty - one flight or intermediate stop" src="https://github.com/user-attachments/assets/67737013-eaaf-41f9-b368-c3f8f43116bc" />
+
+In the 2024 datasets, on the mentioned route, this could worst case result in approx. 10% duplicate flights being created. For the 2025-Q2 datasets and onwards, the algorithm has been tweaked to also check callsign matches of the ADS-B transmissions during the enroute phase, to reduce duplicates. On the aforementioned route example DXB - FRA, this then resulted in 95+% accurate flights.
 
 
 # Details - Accuracy for General Aviation Flights
