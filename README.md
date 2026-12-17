@@ -139,6 +139,10 @@ After learning about the adsb.lol globe history initiative at the end of 2023/be
 Back then, the goal was to create the *first open-source global flight schedule dataset*, and serve as an alternative to closed-source such as OAG schedules. What started as an experiment has since evolved into an ongoing project and I hope it can also be useful for more people.
 
 
+# The Flight Identification Algorithm
+I am aware of 'ready to use' algorithms for the purpose of identifying flights from position transmissions, such as (but not limited to) MovingPandas. However, with so many different gap possibilities in ADS-B tracks, these did not deliver the result I was looking for. Hence developed the algorithm inhouse using expertise from working at aviation consultancies.
+
+
 # Details - What are the Date/Times in the Datasets?
 This concerns high-level/approximated RWY times in UTC, so lift-off time for departures and touchdown time for arrivals. This is generally reference to the first 'ground' entry for arrivals, and the last 'ground' entry for departures. However, there can also be cases with more limited ADS-B coverage, where the track does not start or stop at the airport:
 
