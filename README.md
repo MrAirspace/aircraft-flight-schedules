@@ -230,7 +230,7 @@ When filtering flights for an airport, given (various) antenna coverage cases ex
 - Finally, consider filtering out duplicate flights at the 'borders' of the yearly quarters (as explained in paragraphs above), and also potential duplicates as a result of incomplete ADS-B tracks (as explained in further paragraphs above). In the latter case, you can identify this by sorting flights per registration and checking it has a double arrival or departure flight when looking into the aircraft its movements at your selected airport, in chronological order.
 
 <img width="3850" height="984" alt="example airport no flights altitude filtering vs with filtering" src="https://github.com/user-attachments/assets/390cd5ed-a39b-4211-9321-b6d2f6c1b033" />
-Example airport without aforementioned filters (left) and with applied filters (right) - for commercial movements the difference is often lower, but for general aviation, the correction through filtering can be higher
+Example airport without aforementioned filters (left) and with applied filters (right) - for commercial movements the difference is often lower, but for general aviation, the correction through filtering can be more pronounced.
 
 
 # The Future
